@@ -20,8 +20,8 @@ GitHub Pages で開く場合：
 
 - `index.html` … ページ本体（データ・画面・クイズをすべて含む）
 - `variants.js` … 標識・道路標示の「別の形」の図（99枚）をまとめたもの。ページを開くと後から読み込まれる
-- `photos-kinkyu.js`・`photos-hataraku.js`・`photos-tokushu.js`・`photos-shurui.js`・`photos-hyoji.js` … くるまと道路標示の写真をタブごとにまとめたもの。そのタブを初めて開いたときに読み込まれる（`kuruma-*.js` は古い版のファイルで、いまのページでは使っていません）
-- `img/` … 標識の図、信号・車両の写真、タブのアイコン（`img/` に残っている古い `sx_` で始まるくるまの写真の一部は、いまのページでは使っていません）
+- `photos-kinkyu.js`・`photos-hataraku.js`・`photos-tokushu.js`・`photos-shurui.js`・`photos-hyoji.js` … くるまと道路標示の写真をタブごとにまとめたもの。そのタブを初めて開いたときに読み込まれる
+- `img/` … 標識の図、信号・車両の写真、タブのアイコン
 - `manifest.webmanifest`・`sw.js`・`icon-192.png`・`icon-512.png` … ホーム画面に追加したときのアプリ化と、一度見たページ・画像をオフラインでも開けるようにするためのファイル（GitHub Pages で開いたときだけ有効）
 
 ## 出典とライセンス
