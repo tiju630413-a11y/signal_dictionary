@@ -1,5 +1,5 @@
 // こうつうずかん: いちど みた ページと えを この ブラウザに のこし、でんぱが なくても ひらけるように する
-const V = 'kz-202612211447';
+const V = 'kz-202612211840';
 const CORE = ['./', 'index.html', 'variants.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -16,7 +16,7 @@ self.addEventListener('fetch', e => {
   const font = u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com';
   if (!same && !font) return;
   // ページ本体は新しいものを先に取りに行き、だめなら のこした ものを出す
-  if (same && (r.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('.html') || u.pathname.endsWith('variants.js'))) {
+  if (same && (r.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('.html') || u.pathname.endsWith('.js'))) {
     e.respondWith(fetch(r).then(res => res.ok ? put(r, res) : res).catch(() => caches.match(r).then(m => m || caches.match('index.html'))));
     return;
   }
