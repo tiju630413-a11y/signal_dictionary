@@ -48,8 +48,6 @@ header p{margin:0;opacity:.85;font-size:14px}
 <div class="top" id="top">
 <header><h1>こうつう ずかん</h1><p class="counts">しさくばん・ひょうしきと ひょうじ 207・マーク 9・ほかの ひょうじ 2・しんごう 21・くるま 47・てつどう 15・しんかんせん 15・JR 129・はままつ 4・してつ 15・ちかてつ 8</p></header>
 <div class="tabs" role="tablist" aria-label="しゅるい" id="tabs"></div>
-</div>
-<div class="app" id="app">
 <div class="bar">
 <div class="views" role="group" aria-label="みかた" id="views">
 <button data-view="card" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2" width="14" height="16" rx="3" fill="currentColor"/></svg>カード</button>
@@ -57,6 +55,8 @@ header p{margin:0;opacity:.85;font-size:14px}
 </div>
 <button class="bigb" id="bigb" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>おおきく</button>
 </div>
+</div>
+<div class="app" id="app">
 <div class="opf" id="opf" role="group" aria-label="かいしゃ" hidden></div>
 
 <style>
@@ -233,7 +233,8 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidd
 .app{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;position:relative;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
 .groups{flex:none}
 .top{flex:none;z-index:4;background:var(--bg);box-shadow:0 4px 10px rgba(0,0,0,.18)}
-.top .tabs{padding-bottom:8px}
+.top .tabs{padding-bottom:2px}
+.top .bar{padding-bottom:8px!important}
 body.big .top{display:none}
 .app{order:1}
 .grp .gi.inf{font-family:Georgia,serif;font-style:italic;font-weight:900;color:#0b4ea2}
