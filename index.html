@@ -45,9 +45,11 @@ header p{margin:0;opacity:.85;font-size:14px}
 .views svg{width:20px;height:20px;flex:none}
 </style>
 <div class="groups" role="group" aria-label="なにを みる？" id="groups"></div>
-<div class="app" id="app">
+<div class="top" id="top">
 <header><h1>こうつう ずかん</h1><p class="counts">しさくばん・ひょうしきと ひょうじ 207・マーク 9・ほかの ひょうじ 2・しんごう 21・くるま 47・てつどう 15・しんかんせん 15・JR 129・はままつ 4・してつ 15・ちかてつ 8</p></header>
 <div class="tabs" role="tablist" aria-label="しゅるい" id="tabs"></div>
+</div>
+<div class="app" id="app">
 <div class="bar">
 <div class="views" role="group" aria-label="みかた" id="views">
 <button data-view="card" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2" width="14" height="16" rx="3" fill="currentColor"/></svg>カード</button>
@@ -230,6 +232,9 @@ html,body{height:100%}
 body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
 .app{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;position:relative;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
 .groups{flex:none}
+.top{flex:none;z-index:4;background:var(--bg);box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.top .tabs{padding-bottom:8px}
+body.big .top{display:none}
 .app{order:1}
 .grp .gi.inf{font-family:Georgia,serif;font-style:italic;font-weight:900;color:#0b4ea2}
 .adult{background:var(--card);padding:clamp(20px,4vw,48px) max(16px,4vw) 40px;min-height:100%}
@@ -899,9 +904,8 @@ function setTab(k,i=0){
   saveH();
   if(k!==state.tab)state.op='';
   state.tab=k;state.i=0;state.last[grpOf(k).k]=k;render();
-  if(k==='info')APP.scrollTo({top:0,behavior:'auto'});
-  else if(state.view==='card'&&k!=='quiz')requestAnimationFrame(()=>go(i,false));
-  else APP.scrollTo({top:Math.min(APP.scrollTop,document.querySelector('header').offsetHeight),behavior:'auto'});
+  APP.scrollTo({top:0,behavior:'auto'});
+  if(state.view==='card'&&k!=='quiz'&&k!=='info')requestAnimationFrame(()=>go(i,false));
   pushH();
 }
 function setView(view,i){
