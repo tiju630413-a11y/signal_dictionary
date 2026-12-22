@@ -44,8 +44,9 @@ header p{margin:0;opacity:.85;font-size:14px}
 .views button[aria-pressed=true]{background:#fff;color:#0b4ea2}
 .views svg{width:20px;height:20px;flex:none}
 </style>
-<header><h1>こうつう ずかん</h1><p class="counts">しさくばん・ひょうしきと ひょうじ 207・マーク 9・ほかの ひょうじ 2・しんごう 21・くるま 47・てつどう 15・しんかんせん 15・JR 129・はままつ 4・してつ 15・ちかてつ 8</p></header>
 <div class="groups" role="group" aria-label="なにを みる？" id="groups"></div>
+<div class="app" id="app">
+<header><h1>こうつう ずかん</h1><p class="counts">しさくばん・ひょうしきと ひょうじ 207・マーク 9・ほかの ひょうじ 2・しんごう 21・くるま 47・てつどう 15・しんかんせん 15・JR 129・はままつ 4・してつ 15・ちかてつ 8</p></header>
 <div class="tabs" role="tablist" aria-label="しゅるい" id="tabs"></div>
 <div class="bar">
 <div class="views" role="group" aria-label="みかた" id="views">
@@ -192,12 +193,11 @@ body.big .bigx{display:grid;place-items:center;position:fixed;left:10px;top:10px
  header{padding:10px 14px 0}
  header h1{font-size:28px}
  header .counts{display:none}
- .groups{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:2px;justify-content:space-around;overflow:visible;background:#08254d;box-shadow:0 -4px 14px rgba(0,0,0,.3)}
- .grp{flex:1 1 0;flex-direction:column;justify-content:center;gap:2px;min-height:60px;padding:4px 2px;border-radius:14px;border-width:2px;font-size:12px;line-height:1.15;white-space:nowrap}
- .grp img,.grp .gi{width:30px;height:30px;font-size:18px}
+ .groups{order:2;position:relative;z-index:5;margin:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:2px;justify-content:space-around;overflow:hidden;background:#08254d;box-shadow:0 -4px 14px rgba(0,0,0,.3)}
+ .grp{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:2px;min-height:60px;padding:4px 0;border-radius:14px;border-width:2px;font-size:min(12px,2.7vw);letter-spacing:-.02em;line-height:1.15;white-space:nowrap;overflow:hidden}
+ .grp img,.grp .gi{width:28px;height:28px;font-size:18px}
  .grp .ico{width:34px;height:16px!important}
- body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
- body.big{padding-bottom:0}
+  body.big{padding-bottom:0}
  .tabs{padding-top:8px}
  .tab{min-width:64px;min-height:68px;font-size:14px}
  .bar{padding:6px 12px 2px}
@@ -226,74 +226,111 @@ body.big .bigx{display:grid;place-items:center;position:fixed;left:10px;top:10px
 </nav>
 
 <style>
-.adult{background:var(--card);padding:clamp(24px,4vw,48px) max(16px,4vw)}
-.adult .in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
-.adult h2{font-size:clamp(28px,5vw,36px);font-weight:900;max-width:1080px;margin:0 auto 20px}
+html,body{height:100%}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+.app{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;position:relative;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+.groups{flex:none}
+.app{order:1}
+.grp .gi.inf{font-family:Georgia,serif;font-style:italic;font-weight:900;color:#0b4ea2}
+.adult{background:var(--card);padding:clamp(20px,4vw,48px) max(16px,4vw) 40px;min-height:100%}
+.adult .alead{max-width:820px;margin:0 auto 14px;font-size:15px;line-height:1.7;color:#3d4a5c}
+.atoc{max-width:820px;margin:0 auto 18px;display:flex;flex-wrap:wrap;gap:8px}
+.atoc button{border:2px solid #0b4ea2;background:#fff;color:#0b4ea2;border-radius:999px;padding:6px 14px;font-weight:900;font-size:15px}
+.adult .acat{scroll-margin-top:12px;border-top:3px solid #e3e8ef;padding-top:16px}
+.adult .acat:first-child{border-top:0;padding-top:0}
+.adult h4{font-size:16px;font-weight:900;margin:14px 0 6px}
+.adult h4.done{color:var(--go)}
+.adult h4.todo{color:var(--red)}
+.adult .in{max-width:820px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:24px}
+.adult h2{font-size:clamp(28px,5vw,36px);font-weight:900;max-width:820px;margin:0 auto 10px}
 .adult h3{font-size:19px;font-weight:900;margin-bottom:10px}
 .adult ul{margin:0;padding-left:1.2em;font-size:16px}
 .adult li{margin-bottom:6px}
 .adult .done h3{color:var(--go)}
 .adult .todo h3{color:var(--red)}
 </style>
-<section class="adult" aria-labelledby="ah">
+<section class="adult" id="adult" aria-labelledby="ah" hidden>
 <h2 id="ah">おとなの かたへ</h2>
+<p class="alead">この ずかんの きまり、たしかめた こと、まだ たしかめて いない こと、出典を、なかま ごとに まとめました。カードごとの くわしい根拠は、各カードの「おとなの かたへ（こんきょ）」に あります。</p>
+<nav class="atoc" aria-label="もくじ"><button data-a="a-zentai">ぜんたい</button><button data-a="a-hyoshiki">ひょうしき</button><button data-a="a-shingo">しんごう</button><button data-a="a-kuruma">くるま</button><button data-a="a-densha">でんしゃ</button><button data-a="a-tsukai">つかいかた</button><button data-a="a-src">出典</button></nav>
 <div class="in">
-<div><h3>この ずかんの きまり</h3><ul>
+<section class="acat" id="a-zentai"><h3>ぜんたい</h3>
+<h4>きまり</h4><ul>
 <li>法令に書かれていることだけを載せる。法令の表にない国の表示は「ほかの ひょうじ」に分け、出典の国の資料を書いた</li>
 <li>子ども向けの言い換えは作成者の要約。各カードの「おとなの かたへ」に条文の原文を添える</li>
+<li>このページは国土交通省が作ったものではありません</li>
+</ul>
+<h4 class="done">たしかめた こと</h4><ul>
+<li>写真の作者・ライセンスは各Commonsのファイルページで確認</li>
+</ul>
+</section>
+<section class="acat" id="a-hyoshiki"><h3>ひょうしき</h3>
+<h4>きまり</h4><ul>
 <li>標識の図は国土交通省「道路標識一覧」のカラー図。一覧にある標識は全部載せた（規制 53・指示 12・警戒 26・案内 41・補助 23）</li>
 <li>道路標示（規制 29・指示 15）と区画線（8）は、e-Govの標識令 別表第四・第六の様式図（白黒）を切り抜いて使った。道路標示のうち10種（転回禁止、追越しのための右側部分はみ出し通行禁止、最高速度、停止禁止部分、横断歩道、自転車横断帯、停止線、導流帯、横断歩道又は自転車横断帯あり、前方優先道路）は、Wikimedia Commonsの実物のカラー写真をいちばん はじめに出す。写真は説明文かカテゴリで標示の名前がわかるものだけを選んだ</li>
 <li>「マーク」は、自動車の運転者が車に付ける標識（初心運転者標識・高齢運転者標識・聴覚障害者標識・身体障害者標識）。道路交通法 第71条の5・第71条の6と施行規則 第9条の6・第9条の7、別記様式の備考の色で照合した。色の図は警察庁ウェブサイト（警察白書・高齢運転者標識のページ）の図を加工したもの（公共データ利用規約 第1.0版）。法令の白黒の様式図も添えた</li>
 <li>「マーク」には、ほかの決まりで車に付ける標識も入れた：練習運転のための標識（「仮免許 練習中」。道路交通法 第87条第3項、施行規則 第15条の3・第16条・別記様式第十一）、移動用小型車と遠隔操作型小型車の標識（道路交通法 第14条の4、施行規則 第5条の3・別記様式第一の三の二・第一の三の三）、「危」の標識（危険物の規制に関する規則 第17条第2項・第47条）、「毒」の標識（毒物及び劇物取締法施行規則 第13条の5）。色の図は、作成者が様式図の寸法や条文の大きさ・色をもとに描いたもの</li>
 <li>「ほかの ひょうじ」は、法令（標識令）の表にはないが、国の資料に出てくる道路の表示：ゾーン30（警察庁「ゾーン30の概要」）と矢羽根型路面表示（国土交通省・警察庁「安全で快適な自転車利用環境創出ガイドライン」）。法令の標識・標示とは区別して、カードに「ほうれいに ない 表示」と書いた</li>
-<li>信号機は、道路交通法施行令 第2条第1項の表にある灯火を全部載せた。写真はWikimedia Commonsの実物で、作者とライセンスを写真のすぐ下に表示</li>
-<li>鉄道は、国交省「鉄道に関する技術上の基準を定める省令等の解釈基準」の信号の表と標識の項にあるものを、載せた（信号 8・踏切 1・標識 6）。写真はCommonsで説明文に名前があるもの。写真がない警戒・減速・抑速の信号は、表をもとにした略図</li>
-<li>新幹線と在来線の車両は法令に一覧がないため、各鉄道会社の公式サイト（JR貨物は国土交通省のページ）に形式名が出ている現役の形式を載せた。写真はCommonsで説明文やファイル名から形式がわかるもの（新幹線 15・JR在来線 129・浜松の私鉄 4・全国の私鉄 15・地下鉄 8）。「JR」「はままつ」タブには気動車・機関車も入れ、カードに種類を書いた</li>
-<li>全国の私鉄と地下鉄は、各社の公式サイト（車両紹介・車両図鑑・特急のご案内・ニュースリリースなど）に形式名が出ている現役の車両だけを載せた。京急1000形・京王2000系・東急5050系・相鉄13000系・京阪8000系は各社のニュースリリースやお知らせ、阪急2000系と西鉄9000形は国土交通省の資料で確かめた。阪神5700系は会社の公式の発表が2017年のものしか見つからなかったため、カードにそう書いた。出典は各カードに書いた</li>
-<li>浜松の私鉄のうち、天竜浜名湖鉄道は公式サイト「各種車両の運行情報」に載っている車両の形式を載せた。遠州鉄道は公式サイトに形式の一覧がないため、2024年10月の報道（乗りものニュース）で1000形・2000形を確認した。そのカードは「報道の情報」と書いて区別した</li>
-<li>くるまは、法令に名前や決まりがあるものを載せた：緊急自動車（道路交通法施行令 第13条・第14条、道路運送車両の保安基準 第49条と細目告示 第231条）、道路維持作業用自動車（施行令 第14条の2・第14条の3、施行規則 第6条の2）、自主防犯活動用自動車（保安基準 第49条の3）、特殊自動車（施行規則 第2条の表の名前と、国土交通省の依命通達 自技第35号の目的の文）、特種用途自動車（国土交通省の用途区分通達 自車第452号と、その構造要件）、自動車などの区分（道路交通法 第2条・第3条、施行規則 第1条の2・第1条の2の2・第2条）。カードは47まいで、写真はCommonsの実物。くるまの写真はタブごとに1つのファイルにまとめてあり、はじめてタブを開いたときに読み込む</li>
-<li>このページは国土交通省が作ったものではありません</li>
-</ul></div>
-<div><h3>3さい5かげつ むけに したこと</h3><ul>
-<li>子どもが見る文字はひらがなだけ、ひとことで</li>
-<li>大きなボタンで「ひょうしき」「しんごう」「くるま」「でんしゃ」「すき」「クイズ」を えらび（スマホでは がめんの いちばん下に ならぶ）、その下の小さなタブで しゅるいを えらぶ。「カード」は横にめくる（指でスワイプできる）、「いちらん」は絵が ならび、タップで その カードが ひらく</li>
-<li>「おおきく」で カードを がめんいっぱいに出す。おとな向けの説明は かくれる。左上の ✕ で もどる</li>
-<li>カードの ☆ を おすと「すき」に あつまる。この ブラウザの中だけに おぼえる（ほかの人には みえない）</li>
-<li>クイズは「〇〇は どれ？」に 2〜4まいの絵から えらぶ（まいすうは クイズの中で えらべる。「ぜんぶ」は すべての しゅるいを まぜる）。音は出ない。もんだいは おとなが よんであげる前提</li>
-<li>スマホの「もどる」で、まえに みていた タブや いちらんに もどる。アドレスの「#t=…」で タブを ちょくせつ ひらける</li>
-<li>🎲 を おすと、その タブの カードから おまかせで 1まい でる</li>
-<li>GitHubで ひらいた ページは、ホーム画面に追加すると アプリのように ひらける。いちど みた えは、でんぱが なくても みられる（この ブラウザの中だけに のこる）</li>
-<li>電車は会社ごとにしぼりこめる（「でんしゃ」→「JR」の下のボタン）</li>
-<li>型違い（330-Aと330-Bなど）は絵をタップするか、下のボタンで切り替え</li>
-<li>信号は写真で色と点滅、矢印の向きを切り替えられる。音は出ない</li>
-</ul></div>
-<div class="done"><h3>たしかめた こと（2026年12月20日）</h3><ul>
+</ul>
+<h4 class="done">たしかめた こと</h4><ul>
 <li>全標識の名前と、意味（規制・指示・補助）または設置場所（警戒・案内）を、e-Gov 標識令 別表第一の現行版（令和8年9月1日施行）で照合。一覧の図の番号とe-Govの番号は全部対応した</li>
 <li>一時停止、横断歩道・自転車横断帯の色は別表第二 備考の文で照合</li>
 <li>道路標示・区画線の様式図は、別表第四・第六で条件ごとに分かれている図をすべて載せた（規制標示5種・指示標示4種・区画線5種で、図は合わせて44枚）</li>
 <li>道路標示の名前と意味は別表第五、区画線の名前と設置場所は別表第三、色は別表第四・第六の「色彩」欄で照合（同じ現行版）</li>
-<li>信号機につける「左折の表示」と「歩行者・自転車専用の表示」は、施行令 第2条第2項・第4項と施行規則 第3条・第3条の2・別記様式で照合</li>
-<li>信号機の追加カード（縦型・時差式・一灯点滅式・背面板・歩行者専用などの表示・歩車分離式・押しボタン式・矢印の形・灯器の形・柱と高さ）は、施行令 第2条・第3条、施行規則 第3条の2・第4条・別表第一・別表第一の二・別記様式第一の二と、警察庁の通達（時差式の運用指針、歩車分離式の指針、信号機設置の指針、バリアフリーの実施要領）、交通の方法に関する教則で照合。通達と教則の一部はPDFから文字を取り出して読んだ</li>
-<li>信号の意味は道路交通法施行令 第2条第1項の表（10種類）、灯火の並びと順序は第3条で照合（現行版 令和8年9月1日施行）</li>
-<li>鉄道の信号は、写真の灯の点き方を解釈基準 第117条関係の表（色灯式）と照らして名前をつけた。鉄道の標識は解釈基準の標識の項の文と、Commonsの説明文の名前で照合</li>
-<li>踏切は道路交通法 第33条第1項（現行版 令和8年12月18日施行）と、鉄道に関する技術上の基準を定める省令 第112条（現行版 令和8年7月1日施行）をe-Govで確認</li>
-<li>新幹線の現役の形式は、JR東日本・JR東海・JR西日本・JR九州・JR北海道の公式サイトの車両案内で確認（2026年12月20日）。写真の形式名はCommonsの説明文またはファイル名で照合</li>
-<li>在来線の形式は、JR東日本「保有車両一覧（2026年4月1日時点）」の全形式、JR東海「車両のご案内」、JR西日本「JRおでかけネット」の車両案内と「データで見るJR西日本2025」の主な車両諸元、JR北海道「列車ガイド」とニュースリリース、JR九州「JR九州の列車たち」・ニュースリリース・「地球環境への取り組み 2025」、JR四国「車両情報」、JR貨物「車両の開発について」、国土交通省「車両紹介」（JR貨物）で確認（2026年12月21日）。置き換えの予定が発表されている形式（JR九州の103系・415系）は、カードにその予定も書いた</li>
-<li>写真の作者・ライセンスは各Commonsのファイルページで確認</li>
-<li>くるまの決まりは、e-Govの道路交通法（令和8年12月18日施行の現行版）・施行令・施行規則（令和8年9月1日施行の現行版）と道路運送車両の保安基準（令和8年10月20日施行の現行版）、国土交通省の細目告示 第231条・第232条のPDF、国土交通省の依命通達（自技第35号）のPDF、用途区分通達の構造要件のPDFで照合（2026年12月21日）。静岡県警察の一覧表で道路パトロールカーの色を確認</li>
-<li>経過時間表示付きの歩行者用信号は、警察庁の通達（経過時間表示付き歩行者用交通信号灯器に関する設置・運用指針、令和6年3月26日）の本文と付図で確認。図は付図をそのまま切り抜いた（写真ではない）</li>
 <li>運転者が付ける標識（マーク）は、e-Govの道路交通法 第71条の5・第71条の6・附則 第22条、施行規則 第9条の6・第9条の7と別記様式のPDFで照合（2026年12月22日）</li>
 <li>仮免許・移動用小型車・遠隔操作型小型車の標識は e-Gov の道路交通法（令和8年12月18日施行の現行版）と施行規則（令和8年9月1日施行の現行版）の条文・別記様式のPDFで、「危」は危険物の規制に関する規則（令和8年6月30日施行の現行版）、「毒」は毒物及び劇物取締法施行規則（令和7年11月1日施行の現行版）で照合（2026年12月22日）</li>
-<li>いちらんでは、型ちがい（たとえば 指定方向外進行禁止の6種）も1まいずつ ならべた。タップすると その型の カードが ひらく</li>
-<li>手信号と灯火による信号は施行令 第4条・第5条の表で照合。音の出る信号は警察庁の通達（視覚障害者用付加装置に関する設置・運用指針、令和6年3月26日）で確認</li>
-</ul></div>
-<div class="todo"><h3>まだ たしかめていない こと</h3><ul>
+</ul>
+<h4 class="todo">まだ たしかめて いない こと</h4><ul>
 <li>一時停止と横断歩道の仲間以外は、色を別表第二の備考で1つずつ照合していない。色は国交省の一覧の図のまま</li>
 <li>図の中の地名・数字・路線名・時間など（「静岡県」「142」「50」「8-20」など）は一覧の図に書かれている例。書き入れ方の決まりは未確認</li>
 <li>国交省の一覧で1つの図に2つの番号がついているもの（305と305の2、314と314の2など9組）は、1枚のカードにまとめ、2つ目の番号の名前と意味をカードの「おとなの かたへ」に載せた。補助標識との組み合わせ方は未確認</li>
 <li>補助標識の表にある「補助標識が附置される本標識」の欄は載せていない</li>
 <li>道路標示・区画線の様式図の寸法の読み方は確かめていない</li>
 <li>実物のカラー写真が見つからず、法令の図（白黒）や作成者の略図のままのもの：道路標示の残り34種と区画線8種、交差点における左折の表示、「歩行者専用」などの標示の一部、信号機の構造及び灯器の高さ、灯器の構造のうち横型の2色、手信号の図、鉄道の警戒・減速・抑速信号。灯火の矢印の種類と灯器の構造は、実物の写真を先に出し、法令の図をあとに残した</li>
+<li>車に付ける標識のうち、火薬類・高圧ガスを運ぶ車の標識、高齢運転者等標章（駐車用）などは未掲載。「ほかの ひょうじ」は、ゾーン30プラスの看板・路面表示（写真が見つからない）、自転車ナビラインなどほかの法定外表示は未掲載。「危」「毒」の標識をどの物・どの量から付けるかの決まりは確かめていない</li>
+</ul>
+</section>
+<section class="acat" id="a-shingo"><h3>しんごう</h3>
+<h4>きまり</h4><ul>
+<li>信号機は、道路交通法施行令 第2条第1項の表にある灯火を全部載せた。写真はWikimedia Commonsの実物で、作者とライセンスを写真のすぐ下に表示</li>
+</ul>
+<h4 class="done">たしかめた こと</h4><ul>
+<li>信号機につける「左折の表示」と「歩行者・自転車専用の表示」は、施行令 第2条第2項・第4項と施行規則 第3条・第3条の2・別記様式で照合</li>
+<li>信号機の追加カード（縦型・時差式・一灯点滅式・背面板・歩行者専用などの表示・歩車分離式・押しボタン式・矢印の形・灯器の形・柱と高さ）は、施行令 第2条・第3条、施行規則 第3条の2・第4条・別表第一・別表第一の二・別記様式第一の二と、警察庁の通達（時差式の運用指針、歩車分離式の指針、信号機設置の指針、バリアフリーの実施要領）、交通の方法に関する教則で照合。通達と教則の一部はPDFから文字を取り出して読んだ</li>
+<li>信号の意味は道路交通法施行令 第2条第1項の表（10種類）、灯火の並びと順序は第3条で照合（現行版 令和8年9月1日施行）</li>
+<li>経過時間表示付きの歩行者用信号は、警察庁の通達（経過時間表示付き歩行者用交通信号灯器に関する設置・運用指針、令和6年3月26日）の本文と付図で確認。図は付図をそのまま切り抜いた（写真ではない）</li>
+<li>手信号と灯火による信号は施行令 第4条・第5条の表で照合。音の出る信号は警察庁の通達（視覚障害者用付加装置に関する設置・運用指針、令和6年3月26日）で確認</li>
+</ul>
+<h4 class="todo">まだ たしかめて いない こと</h4><ul>
+<li>「歩行者用交通信号灯器」は県警の仕様書経由で確認。法令に名前がないカード（医師を運搬する自動車）は、根拠の条文の言い方を名前にした</li>
+<li>信号のうち、感応式、路面電車の「×」の信号、バス専用の信号は未掲載（決まりを確かめていない）。手信号の図は法令にも教則にもないため、作成者の略図</li>
+</ul>
+</section>
+<section class="acat" id="a-kuruma"><h3>くるま</h3>
+<h4>きまり</h4><ul>
+<li>くるまは、法令に名前や決まりがあるものを載せた：緊急自動車（道路交通法施行令 第13条・第14条、道路運送車両の保安基準 第49条と細目告示 第231条）、道路維持作業用自動車（施行令 第14条の2・第14条の3、施行規則 第6条の2）、自主防犯活動用自動車（保安基準 第49条の3）、特殊自動車（施行規則 第2条の表の名前と、国土交通省の依命通達 自技第35号の目的の文）、特種用途自動車（国土交通省の用途区分通達 自車第452号と、その構造要件）、自動車などの区分（道路交通法 第2条・第3条、施行規則 第1条の2・第1条の2の2・第2条）。カードは47まいで、写真はCommonsの実物。くるまの写真はタブごとに1つのファイルにまとめてあり、はじめてタブを開いたときに読み込む</li>
+</ul>
+<h4 class="done">たしかめた こと</h4><ul>
+<li>くるまの決まりは、e-Govの道路交通法（令和8年12月18日施行の現行版）・施行令・施行規則（令和8年9月1日施行の現行版）と道路運送車両の保安基準（令和8年10月20日施行の現行版）、国土交通省の細目告示 第231条・第232条のPDF、国土交通省の依命通達（自技第35号）のPDF、用途区分通達の構造要件のPDFで照合（2026年12月21日）。静岡県警察の一覧表で道路パトロールカーの色を確認</li>
+</ul>
+<h4 class="todo">まだ たしかめて いない こと</h4><ul>
+<li>くるまのうち、白バイ（人が写っていない写真が見つからない）、ほかの緊急自動車（自衛隊用、水防、臓器移植など施行令 第13条の残りの号）、特殊自動車の残り（ロード・スタビライザ、タイヤ・ドーザ、ホイール・ハンマ、ホイール・ブレーカ、フォーク・ローダ、車台が屈折して操向する自動車、農業用薬剤散布車）、特種用途自動車の残り（冷蔵冷凍車、販売車、電源車、穴掘建柱車、車いす移動車など）、大型特殊・小型特殊の区分のカード、軽車両の定義の条文（第2条第1項第11号）は未掲載。青色防犯灯の告示の基準は確かめていない。写真の車が緊急自動車として指定・届出されているか、大型特殊・小型特殊のどちらか、特種用途自動車として登録されているか、車両総重量・乗車定員・総排気量は、写真からはわからない</li>
+</ul>
+</section>
+<section class="acat" id="a-densha"><h3>でんしゃ</h3>
+<h4>きまり</h4><ul>
+<li>鉄道は、国交省「鉄道に関する技術上の基準を定める省令等の解釈基準」の信号の表と標識の項にあるものを、載せた（信号 8・踏切 1・標識 6）。写真はCommonsで説明文に名前があるもの。写真がない警戒・減速・抑速の信号は、表をもとにした略図</li>
+<li>新幹線と在来線の車両は法令に一覧がないため、各鉄道会社の公式サイト（JR貨物は国土交通省のページ）に形式名が出ている現役の形式を載せた。写真はCommonsで説明文やファイル名から形式がわかるもの（新幹線 15・JR在来線 129・浜松の私鉄 4・全国の私鉄 15・地下鉄 8）。「JR」「はままつ」タブには気動車・機関車も入れ、カードに種類を書いた</li>
+<li>全国の私鉄と地下鉄は、各社の公式サイト（車両紹介・車両図鑑・特急のご案内・ニュースリリースなど）に形式名が出ている現役の車両だけを載せた。京急1000形・京王2000系・東急5050系・相鉄13000系・京阪8000系は各社のニュースリリースやお知らせ、阪急2000系と西鉄9000形は国土交通省の資料で確かめた。阪神5700系は会社の公式の発表が2017年のものしか見つからなかったため、カードにそう書いた。出典は各カードに書いた</li>
+<li>浜松の私鉄のうち、天竜浜名湖鉄道は公式サイト「各種車両の運行情報」に載っている車両の形式を載せた。遠州鉄道は公式サイトに形式の一覧がないため、2024年10月の報道（乗りものニュース）で1000形・2000形を確認した。そのカードは「報道の情報」と書いて区別した</li>
+</ul>
+<h4 class="done">たしかめた こと</h4><ul>
+<li>鉄道の信号は、写真の灯の点き方を解釈基準 第117条関係の表（色灯式）と照らして名前をつけた。鉄道の標識は解釈基準の標識の項の文と、Commonsの説明文の名前で照合</li>
+<li>踏切は道路交通法 第33条第1項（現行版 令和8年12月18日施行）と、鉄道に関する技術上の基準を定める省令 第112条（現行版 令和8年7月1日施行）をe-Govで確認</li>
+<li>新幹線の現役の形式は、JR東日本・JR東海・JR西日本・JR九州・JR北海道の公式サイトの車両案内で確認（2026年12月20日）。写真の形式名はCommonsの説明文またはファイル名で照合</li>
+<li>在来線の形式は、JR東日本「保有車両一覧（2026年4月1日時点）」の全形式、JR東海「車両のご案内」、JR西日本「JRおでかけネット」の車両案内と「データで見るJR西日本2025」の主な車両諸元、JR北海道「列車ガイド」とニュースリリース、JR九州「JR九州の列車たち」・ニュースリリース・「地球環境への取り組み 2025」、JR四国「車両情報」、JR貨物「車両の開発について」、国土交通省「車両紹介」（JR貨物）で確認（2026年12月21日）。置き換えの予定が発表されている形式（JR九州の103系・415系）は、カードにその予定も書いた</li>
+</ul>
+<h4 class="todo">まだ たしかめて いない こと</h4><ul>
 <li>鉄道の信号のうち、警戒・減速・抑速は写真が見つからず、解釈基準の表をもとにした略図（作成者が描いたもの）。誘導信号機・中継信号機などは未掲載</li>
 <li>鉄道の標識のうち、入換標識・車両停止標識・車止標識は、説明文で名前のわかる鮮明な写真が見つからず未掲載</li>
 <li>鉄道の信号・標識の形や色の細かい決まりは鉄道会社ごとの実施基準にあり、確かめていない。解釈基準の表は書き写しで、レイアウトの崩れたPDFから読んだ</li>
@@ -303,12 +340,23 @@ body.big .bigx{display:grid;place-items:center;position:fixed;left:10px;top:10px
 <li>天竜浜名湖鉄道の新型「THG100形」（THG101号車）は、説明文で形式がわかるCommonsの写真が見つからず未掲載</li>
 <li>在来線の写真には、撮った年が古く、今の色や走る列車とちがうものがある（カードの「おとなの かたへ」に撮影年を書いた）</li>
 <li>車両の公式情報は会社のサイトの要約、報道の情報は記事の要約で、どちらも原文の引用ではない</li>
-<li>「歩行者用交通信号灯器」は県警の仕様書経由で確認。法令に名前がないカード（医師を運搬する自動車）は、根拠の条文の言い方を名前にした</li>
-<li>信号のうち、感応式、路面電車の「×」の信号、バス専用の信号は未掲載（決まりを確かめていない）。手信号の図は法令にも教則にもないため、作成者の略図</li>
-<li>くるまのうち、白バイ（人が写っていない写真が見つからない）、ほかの緊急自動車（自衛隊用、水防、臓器移植など施行令 第13条の残りの号）、特殊自動車の残り（ロード・スタビライザ、タイヤ・ドーザ、ホイール・ハンマ、ホイール・ブレーカ、フォーク・ローダ、車台が屈折して操向する自動車、農業用薬剤散布車）、特種用途自動車の残り（冷蔵冷凍車、販売車、電源車、穴掘建柱車、車いす移動車など）、大型特殊・小型特殊の区分のカード、軽車両の定義の条文（第2条第1項第11号）は未掲載。青色防犯灯の告示の基準は確かめていない。写真の車が緊急自動車として指定・届出されているか、大型特殊・小型特殊のどちらか、特種用途自動車として登録されているか、車両総重量・乗車定員・総排気量は、写真からはわからない</li>
-<li>車に付ける標識のうち、火薬類・高圧ガスを運ぶ車の標識、高齢運転者等標章（駐車用）などは未掲載。「ほかの ひょうじ」は、ゾーン30プラスの看板・路面表示（写真が見つからない）、自転車ナビラインなどほかの法定外表示は未掲載。「危」「毒」の標識をどの物・どの量から付けるかの決まりは確かめていない</li>
-</ul></div>
-<div><h3>出典・ライセンス</h3><ul>
+</ul>
+</section>
+<section class="acat" id="a-tsukai"><h3>つかいかた（3さい5かげつ むけに したこと）</h3><ul>
+<li>子どもが見る文字はひらがなだけ、ひとことで</li>
+<li>大きなボタンで「ひょうしき」「しんごう」「くるま」「でんしゃ」「すき」「クイズ」「おとなへ」を えらび（スマホでは がめんの いちばん下に いつも 出ている。パソコンでは いちばん上）、その下の小さなタブで しゅるいを えらぶ。「カード」は横にめくる（指でスワイプできる）、「いちらん」は絵が ならび、タップで その カードが ひらく</li>
+<li>「おおきく」で カードを がめんいっぱいに出す。おとな向けの説明は かくれる。左上の ✕ で もどる</li>
+<li>カードの ☆ を おすと「すき」に あつまる。この ブラウザの中だけに おぼえる（ほかの人には みえない）</li>
+<li>クイズは「〇〇は どれ？」に 2〜4まいの絵から えらぶ（まいすうは クイズの中で えらべる。「ぜんぶ」は すべての しゅるいを まぜる）。音は出ない。もんだいは おとなが よんであげる前提</li>
+<li>スマホの「もどる」で、まえに みていた タブや いちらんに もどる。アドレスの「#t=…」で タブを ちょくせつ ひらける</li>
+<li>🎲 を おすと、その タブの カードから おまかせで 1まい でる</li>
+<li>GitHubで ひらいた ページは、ホーム画面に追加すると アプリのように ひらける。いちど みた えは、でんぱが なくても みられる（この ブラウザの中だけに のこる）</li>
+<li>電車は会社ごとにしぼりこめる（「でんしゃ」→「JR」の下のボタン）</li>
+<li>型違い（330-Aと330-Bなど）は絵をタップするか、下のボタンで切り替え</li>
+<li>信号は写真で色と点滅、矢印の向きを切り替えられる。音は出ない</li>
+<li>いちらんでは、型ちがい（たとえば 指定方向外進行禁止の6種）も1まいずつ ならべた。タップすると その型の カードが ひらく</li>
+</ul></section>
+<section class="acat" id="a-src"><h3>出典・ライセンス</h3><ul>
 <li>標識の図：出典：国土交通省ウェブサイト「<a href="https://www.mlit.go.jp/road/sign/sign/douro/ichiran.pdf">道路標識一覧</a>」（https://www.mlit.go.jp/road/sign/sign/douro/ichiran.pdf）を加工して作成（拡大して撮り、1つずつ切り抜き）。<a href="https://www.mlit.go.jp/link.html">国交省の利用ルール</a>（公共データ利用規約 第1.0版）による。一覧にある東京都のマークの例は載せていない</li>
 <li>条文：<a href="https://laws.e-gov.go.jp/law/335M50004002003">e-Gov 道路標識、区画線及び道路標示に関する命令</a>、<a href="https://laws.e-gov.go.jp/law/335CO0000000270">e-Gov 道路交通法施行令</a></li>
 <li>道路標示・区画線の図：<a href="https://laws.e-gov.go.jp/law/335M50004002003">e-Gov 標識令</a> 別表第四・第六の様式図を切り抜き</li>
@@ -316,9 +364,10 @@ body.big .bigx{display:grid;place-items:center;position:fixed;left:10px;top:10px
 <li>鉄道：<a href="https://www.mlit.go.jp/common/001968198.pdf">国土交通省「鉄道に関する技術上の基準を定める省令等の解釈基準」</a>（令和8年3月31日最終改正）、<a href="https://laws.e-gov.go.jp/law/413M60000800151">e-Gov 鉄道に関する技術上の基準を定める省令</a>、<a href="https://laws.e-gov.go.jp/law/335AC0000000105">e-Gov 道路交通法</a></li>
 <li>写真：BATACHAN（CC BY-SA 4.0、写真1枚と動画1本）、hyolee2（CC BY-SA 3.0）、運動会プロテインパワー（CC BY-SA 4.0、7枚）、w0746203-1（CC BY-SA 3.0）、w0746203（CC BY 2.5）、Toshinori baba（CC BY-SA 4.0）、Minaduki（CC BY 3.0）、MaedaAkihiko（CC BY-SA 4.0 と CC0、新幹線と電車の写真11枚）、Santetsu（CC BY-SA 4.0・CC BY 4.0）、JKT-c（CC BY 3.0）、HQA02330（CC BY-SA 4.0）。いずれもWikimedia Commons。切り抜き・縮小した写真は元と同じライセンス。信号の追加カードと、くるまの写真の作者・ライセンスは、各カードの「おとなの かたへ」に書いた</li>
 <li>くるま：<a href="https://laws.e-gov.go.jp/law/326M50000800067">e-Gov 道路運送車両の保安基準</a>、国土交通省「道路運送車両の保安基準の細目を定める告示」（<a href="https://www.mlit.go.jp/jidosha/content/S231.pdf">第231条</a>・<a href="https://www.mlit.go.jp/jidosha/content/S232.pdf">第232条</a>）、<a href="https://www.pref.shizuoka.jp/police/shinse/kotsu/kinkyujidousya/kinkyujidousyaitiran.html">静岡県警察「緊急自動車・道路維持作業用自動車一覧表」</a>、<a href="https://laws.e-gov.go.jp/law/335AC0000000105">e-Gov 道路交通法</a>、<a href="https://www.mlit.go.jp/notice/noticedata/pdf/201401/00006080.pdf">国土交通省「大型特殊自動車又は小型特殊自動車に該当する自動車の判断基準について（依命通達）」</a>、<a href="https://www.mlit.go.jp/jidosha/kensatoroku/kensa/kns07_1.htm">国土交通省「特種用途自動車（8ナンバー）の構造要件」</a></li>
-</ul></div>
+</ul></section>
 </div>
 </section>
+</div>
 
 <script src="variants.js" async></script>
 <script>
@@ -355,7 +404,8 @@ const TABS=[
  {k:'pvt',t:'してつ',kind:'{電車|でんしゃ}',icon:'img/car_oda70000.jpg'},
  {k:'sub',t:'ちかてつ',kind:'{電車|でんしゃ}',icon:'img/car_tm1000.jpg'},
  {k:'fav',t:'すき'},
- {k:'quiz',t:'クイズ'}
+ {k:'quiz',t:'クイズ'},
+ {k:'info',t:'おとなへ'}
 ];
 const GROUPS=[
  {k:'road',t:'ひょうしき',icon:'img/s330-A.webp',tabs:['kisei','shiji','keikai','annai','hojo','hyoji','kukaku','mark','kuni']},
@@ -363,7 +413,8 @@ const GROUPS=[
  {k:'kuruma',t:'くるま',icon:'img/sx_fire_pump.jpg',pc:1,tabs:['kinkyu','hataraku','tokushu','shurui']},
  {k:'rail',t:'でんしゃ',icon:'img/car_n700s.jpg',pc:1,tabs:['shin','den','hama','pvt','sub','tetsudo']},
  {k:'fav',t:'すき',gi:'★',star:1,tabs:['fav']},
- {k:'quiz',t:'クイズ',gi:'？',tabs:['quiz']}
+ {k:'quiz',t:'クイズ',gi:'？',tabs:['quiz']},
+ {k:'info',t:'おとなへ',gi:'i',inf:1,tabs:['info']}
 ];
 const CARTABS=['shin','den','hama','pvt','sub'];
 const grpOf=k=>GROUPS.find(g=>g.tabs.includes(k))||GROUPS[0];
@@ -727,6 +778,8 @@ const SIGTILES=[
 
 const $=id=>document.getElementById(id);
 const deck=$('deck'),grid=$('grid'),tabsEl=$('tabs'),countEl=$('count'),groupsEl=$('groups'),opfEl=$('opf'),emptyEl=$('empty'),quizEl=$('quiz');
+const APP=$('app'),adultEl=$('adult');
+adultEl.querySelector('.atoc').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const t=document.getElementById(b.dataset.a);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 const prev=$('prev'),next=$('next'),nav=$('nav'),viewsEl=$('views'),bigb=$('bigb'),bigx=$('bigx');
 const state={tab:'kisei',i:0,view:'card',v:{},arw:0,sig:{veh:SIG.veh.def,ped:SIG.ped.def},op:'',last:{},big:false};
 let cards=[];
@@ -762,10 +815,10 @@ function cardFor(t,id){
 /* ---- header: groups + subtabs ---- */
 function renderNav(){
   const g=grpOf(state.tab);
-  groupsEl.innerHTML=GROUPS.map(x=>`<button class="grp" data-g="${x.k}" aria-pressed="${x.k===g.k}">${x.icon?`<img${x.pc?' class="pc"':''} src="${x.icon}" alt="">`:x.ico?'<span class="ico" aria-hidden="true"><i style="background:#00b8a9"></i><i style="background:#4a525c"></i><i style="background:#4a525c"></i></span>':`<span class="gi${x.star?' star':''}" aria-hidden="true">${x.gi}</span>`}${x.t}${x.k==='fav'&&favs.length?` ${favs.length}`:''}</button>`).join('');
+  groupsEl.innerHTML=GROUPS.map(x=>`<button class="grp" data-g="${x.k}" aria-pressed="${x.k===g.k}">${x.icon?`<img${x.pc?' class="pc"':''} src="${x.icon}" alt="">`:x.ico?'<span class="ico" aria-hidden="true"><i style="background:#00b8a9"></i><i style="background:#4a525c"></i><i style="background:#4a525c"></i></span>':`<span class="gi${x.star?' star':''}${x.inf?' inf':''}" aria-hidden="true">${x.gi}</span>`}${x.t}${x.k==='fav'&&favs.length?` ${favs.length}`:''}</button>`).join('');
   tabsEl.innerHTML=g.tabs.length>1?g.tabs.map(k=>{const t=TABS.find(x=>x.k===k);return `<button class="tab" role="tab" data-k="${k}" aria-selected="${k===state.tab}">${t.icon?`<img${/\.jpg$/.test(t.icon)?' class="pc"':''} src="${t.icon}" alt="">`:'<span class="ico" aria-hidden="true"><i style="background:#00b8a9"></i><i style="background:#4a525c"></i><i style="background:#4a525c"></i></span>'}${t.t}</button>`}).join(''):'';
   const ops=opsFor(state.tab);
-  opfEl.hidden=ops.length<2||state.tab==='quiz';
+  opfEl.hidden=ops.length<2||state.tab==='quiz'||state.tab==='info';
   opfEl.innerHTML=ops.length<2?'':['',...ops].map(o=>`<button data-op="${o}" aria-pressed="${o===state.op}">${o||'ぜんぶ'}</button>`).join('');
 }
 
@@ -803,12 +856,13 @@ function tileHTML(s,i){
 function renderGrid(){grid.innerHTML=list().map(tileHTML).join('')}
 function render(){
   renderNav();
-  const quiz=state.tab==='quiz';
+  const quiz=state.tab==='quiz',info=state.tab==='info',other=quiz||info;
   viewsEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===state.view?'true':'false'));
-  const isList=state.view==='list',n=quiz?0:list().length,none=!quiz&&n===0;
-  document.querySelector('.bar').hidden=quiz;
-  quizEl.hidden=!quiz;emptyEl.hidden=!none;
-  deck.hidden=quiz||isList||none;nav.hidden=quiz||isList||none;grid.hidden=quiz||!isList||none;
+  const isList=state.view==='list',n=other?0:list().length,none=!other&&n===0;
+  document.querySelector('.bar').hidden=other;
+  quizEl.hidden=!quiz;emptyEl.hidden=!none;adultEl.hidden=!info;
+  deck.hidden=other||isList||none;nav.hidden=other||isList||none;grid.hidden=other||!isList||none;
+  if(info){setBig(false);return}
   if(quiz){setBig(false);renderQuiz();return}
   if(isList)renderGrid();else renderDeck();
   upd();
@@ -845,8 +899,9 @@ function setTab(k,i=0){
   saveH();
   if(k!==state.tab)state.op='';
   state.tab=k;state.i=0;state.last[grpOf(k).k]=k;render();
-  if(state.view==='card'&&k!=='quiz')requestAnimationFrame(()=>go(i,false));
-  else scrollTo({top:Math.min(scrollY,document.querySelector('header').offsetHeight),behavior:'auto'});
+  if(k==='info')APP.scrollTo({top:0,behavior:'auto'});
+  else if(state.view==='card'&&k!=='quiz')requestAnimationFrame(()=>go(i,false));
+  else APP.scrollTo({top:Math.min(APP.scrollTop,document.querySelector('header').offsetHeight),behavior:'auto'});
   pushH();
 }
 function setView(view,i){
@@ -854,7 +909,7 @@ function setView(view,i){
   state.view=view==='list'?'list':'card';
   if(state.view==='list')setBig(false);
   render();
-  if(state.view==='card'){const j=Number.isInteger(i)?i:state.i;state.i=Math.max(0,Math.min(cards.length-1,j));scrollTo({top:Math.min(scrollY,Math.max(0,deck.offsetTop-70)),behavior:'auto'});requestAnimationFrame(()=>{go(j,false);const c=cards[j];c&&c.querySelector('.art,button:not(.fav)')&&c.querySelector('.art,button:not(.fav)').focus({preventScroll:true})})}
+  if(state.view==='card'){const j=Number.isInteger(i)?i:state.i;state.i=Math.max(0,Math.min(cards.length-1,j));APP.scrollTo({top:Math.min(APP.scrollTop,Math.max(0,deck.offsetTop-70)),behavior:'auto'});requestAnimationFrame(()=>{go(j,false);const c=cards[j];c&&c.querySelector('.art,button:not(.fav)')&&c.querySelector('.art,button:not(.fav)').focus({preventScroll:true})})}
   pushH();
 }
 function setBig(on){
@@ -864,7 +919,7 @@ function setBig(on){
   state.big=on;document.body.classList.toggle('big',on);bigb.setAttribute('aria-pressed',on?'true':'false');
   try{if(on&&document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}catch(e){}
   if(on&&state.view!=='card'){state.view='card';render()}
-  const i=state.i;requestAnimationFrame(()=>{scrollTo({top:0});go(i,false)});
+  const i=state.i;requestAnimationFrame(()=>{APP.scrollTo({top:0});go(i,false)});
   if(on)pushH();
 }
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&state.big)setBig(false)});
@@ -917,7 +972,7 @@ bigx.addEventListener('click',()=>setBig(false));
 prev.addEventListener('click',()=>go(state.i-1));
 $('rnd').addEventListener('click',()=>{if(cards.length<2)return;let j=state.i;while(j===state.i)j=Math.floor(Math.random()*cards.length);go(j,Math.abs(j-state.i)<6)});
 next.addEventListener('click',()=>go(state.i+1));
-addEventListener('keydown',e=>{if(e.key==='Escape'&&state.big){setBig(false);return}if(state.view!=='card'||state.tab==='quiz'||(e.target.closest&&e.target.closest('#tabs,#groups,#opf')))return;if(e.key==='ArrowRight')go(state.i+1);if(e.key==='ArrowLeft')go(state.i-1)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&state.big){setBig(false);return}if(state.view!=='card'||state.tab==='quiz'||state.tab==='info'||(e.target.closest&&e.target.closest('#tabs,#groups,#opf')))return;if(e.key==='ArrowRight')go(state.i+1);if(e.key==='ArrowLeft')go(state.i-1)});
 const seen=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const i=cards.indexOf(e.target);if(i>=0){state.i=i;upd()}}})},{root:deck,threshold:[.6]});
 
 /* ---- quiz ---- */
