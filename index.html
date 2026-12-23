@@ -247,6 +247,25 @@ body.big .top{display:none}
 .adult h4{font-size:16px;font-weight:900;margin:14px 0 6px}
 .adult h4.done{color:var(--go)}
 .adult h4.todo{color:var(--red)}
+.ico.tch{display:grid;place-items:center;background:#fff;color:#0b4ea2;border-radius:12px;font-size:26px;font-weight:900;line-height:1}
+.nbox .qcats{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.nbox .qcats .st{flex:none}
+.nbox,.wbox{gap:10px}
+.nimg{display:block;margin:0 auto;border:2px solid var(--line);background:#fff;border-radius:20px;padding:10px;max-width:100%}
+.nimg img{display:block;max-width:100%;max-height:min(30vh,240px);width:auto;height:auto;margin:0 auto}
+.nimg.qph{padding:0;overflow:hidden}.nimg.qph img{max-height:min(30vh,240px);object-fit:cover}
+.nans{text-align:center;min-height:84px}
+.nshow{border:3px solid #e0b800;background:#ffd400;color:#14202e;border-radius:999px;font-weight:900;font-size:22px;padding:10px 28px;min-height:56px}
+.nname{font-size:clamp(24px,6.5vw,34px);font-weight:900;color:var(--ink);margin:2px 0;line-height:1.5}
+.nans .kid{color:var(--sub);font-weight:700;margin:2px 0 0}
+.wrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;max-width:520px;margin:0 auto;width:100%}
+.wbox .ph.ped.wph{height:min(32vh,230px);width:auto}
+.wans{display:flex;flex-direction:column;gap:12px}
+.wans button{min-height:80px;white-space:nowrap;padding:0 10px;border-radius:22px;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;gap:6px;border:3px solid var(--line);background:var(--chip);color:var(--ink)}
+.wans button b{font-size:30px;line-height:1}
+.wans .wyes b{color:#00a59f}.wans .wno b{color:#d7141a}
+.wans button.ok{background:#00a59f;border-color:#00a59f;color:#fff}.wans button.ok b{color:#fff}
+.wans button.ng{opacity:.45}
+.wlaw{background:var(--card);color:var(--ink);border-radius:14px;padding:8px 12px;margin:10px 0 0;text-align:left}
 .aset{max-width:820px;margin:0 auto 22px;background:var(--chip);border-radius:18px;padding:14px 16px}
 .aset h3{font-size:20px;font-weight:900;margin:0 0 4px}
 .aset .anote{font-size:14px;line-height:1.7;color:var(--sub);margin:4px 0 10px}
@@ -399,6 +418,7 @@ body.big .top{display:none}
 <li>型違い（330-Aと330-Bなど）は絵をタップするか、下のボタンで切り替え</li>
 <li>信号は写真で色と点滅、矢印の向きを切り替えられる。音は出ない</li>
 <li>いちらんでは、型ちがい（たとえば 指定方向外進行禁止の6種）も1まいずつ ならべた。タップすると その型の カードが ひらく</li>
+<li>「クイズ」には「どれ？」（なまえを きいて えを えらぶ）、「なあに？」（えを みせて なまえを あてる。おすと こたえが でる）、「わたれる？」（歩行者用の信号の えで「わたって いい？」に はい／いいえ で こたえる。根拠は 施行令 第2条第1項の表）が ある</li>
 <li>「おとなへ」の「せってい」で おしまいタイマーを つかえる。ひらくときの たしざんは、子どもが さわらないための もので、本当の鍵ではない。タイマーの きろくは この ブラウザの中だけに のこる</li>
 </ul></section>
 <section class="acat" id="a-src"><h3>出典・ライセンス</h3><ul>
@@ -461,7 +481,9 @@ const TABS=[
  {k:'pvt',t:'してつ',kind:'{電車|でんしゃ}',icon:'img/car_oda70000.jpg'},
  {k:'sub',t:'ちかてつ',kind:'{電車|でんしゃ}',icon:'img/car_tm1000.jpg'},
  {k:'fav',t:'すき'},
- {k:'quiz',t:'クイズ'},
+ {k:'quiz',t:'どれ？',ch:'？'},
+ {k:'nani',t:'なあに？',ch:'👀'},
+ {k:'wataru',t:'わたれる？',ch:'🚶'},
  {k:'info',t:'おとなへ'}
 ];
 const GROUPS=[
@@ -470,7 +492,7 @@ const GROUPS=[
  {k:'kuruma',t:'くるま',icon:'img/sx_fire_pump.jpg',pc:1,tabs:['kinkyu','hataraku','tokushu','shurui']},
  {k:'rail',t:'でんしゃ',icon:'img/car_n700s.jpg',pc:1,tabs:['shin','den','hama','pvt','sub','tetsudo']},
  {k:'fav',t:'すき',gi:'★',star:1,tabs:['fav']},
- {k:'quiz',t:'クイズ',gi:'？',tabs:['quiz']},
+ {k:'quiz',t:'クイズ',gi:'？',tabs:['quiz','nani','wataru']},
  {k:'info',t:'おとなへ',gi:'i',inf:1,tabs:['info']}
 ];
 const CARTABS=['shin','den','hama','pvt','sub'];
@@ -834,6 +856,7 @@ const SIGTILES=[
 ];
 
 const $=id=>document.getElementById(id);
+const GAME=['quiz','nani','wataru'];
 const deck=$('deck'),grid=$('grid'),tabsEl=$('tabs'),countEl=$('count'),groupsEl=$('groups'),opfEl=$('opf'),emptyEl=$('empty'),quizEl=$('quiz');
 const APP=$('app'),adultEl=$('adult');
 const setOpen=$('setopen'),setBody=$('setbody'),lockEl=$('lock'),soonEl=$('soon'),gateEl=$('gate');
@@ -908,9 +931,9 @@ function cardFor(t,id){
 function renderNav(){
   const g=grpOf(state.tab);
   groupsEl.innerHTML=GROUPS.map(x=>`<button class="grp" data-g="${x.k}" aria-pressed="${x.k===g.k}">${x.icon?`<img${x.pc?' class="pc"':''} src="${x.icon}" alt="">`:x.ico?'<span class="ico" aria-hidden="true"><i style="background:#00b8a9"></i><i style="background:#4a525c"></i><i style="background:#4a525c"></i></span>':`<span class="gi${x.star?' star':''}${x.inf?' inf':''}" aria-hidden="true">${x.gi}</span>`}${x.t}${x.k==='fav'&&favs.length?` ${favs.length}`:''}</button>`).join('');
-  tabsEl.innerHTML=g.tabs.length>1?g.tabs.map(k=>{const t=TABS.find(x=>x.k===k);return `<button class="tab" role="tab" data-k="${k}" aria-selected="${k===state.tab}">${t.icon?`<img${/\.jpg$/.test(t.icon)?' class="pc"':''} src="${t.icon}" alt="">`:'<span class="ico" aria-hidden="true"><i style="background:#00b8a9"></i><i style="background:#4a525c"></i><i style="background:#4a525c"></i></span>'}${t.t}</button>`}).join(''):'';
+  tabsEl.innerHTML=g.tabs.length>1?g.tabs.map(k=>{const t=TABS.find(x=>x.k===k);return `<button class="tab" role="tab" data-k="${k}" aria-selected="${k===state.tab}">${t.ch?`<span class="ico tch" aria-hidden="true">${t.ch}</span>`:t.icon?`<img${/\.jpg$/.test(t.icon)?' class="pc"':''} src="${t.icon}" alt="">`:'<span class="ico" aria-hidden="true"><i style="background:#00b8a9"></i><i style="background:#4a525c"></i><i style="background:#4a525c"></i></span>'}${t.t}</button>`}).join(''):'';
   const ops=opsFor(state.tab);
-  opfEl.hidden=ops.length<2||state.tab==='quiz'||state.tab==='info';
+  opfEl.hidden=ops.length<2||GAME.includes(state.tab)||state.tab==='info';
   opfEl.innerHTML=ops.length<2?'':['',...ops].map(o=>`<button data-op="${o}" aria-pressed="${o===state.op}">${o||'ぜんぶ'}</button>`).join('');
 }
 
@@ -948,7 +971,7 @@ function tileHTML(s,i){
 function renderGrid(){grid.innerHTML=list().map(tileHTML).join('')}
 function render(){
   renderNav();
-  const quiz=state.tab==='quiz',info=state.tab==='info',other=quiz||info;
+  const quiz=GAME.includes(state.tab),info=state.tab==='info',other=quiz||info;
   viewsEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===state.view?'true':'false'));
   const isList=state.view==='list',n=other?0:list().length,none=!other&&n===0;
   document.querySelector('.bar').hidden=other;
@@ -956,7 +979,7 @@ function render(){
   deck.hidden=other||isList||none;nav.hidden=other||isList||none;grid.hidden=other||!isList||none;
   if(!info){setBody.hidden=true;setOpen.hidden=false}
   if(info){setBig(false);return}
-  if(quiz){setBig(false);renderQuiz();return}
+  if(quiz){setBig(false);(state.tab==='nani'?renderNani:state.tab==='wataru'?renderWataru:renderQuiz)();return}
   if(isList)renderGrid();else renderDeck();
   upd();
 }
@@ -993,7 +1016,7 @@ function setTab(k,i=0){
   if(k!==state.tab)state.op='';
   state.tab=k;state.i=0;state.last[grpOf(k).k]=k;render();
   APP.scrollTo({top:0,behavior:'auto'});
-  if(state.view==='card'&&k!=='quiz'&&k!=='info')requestAnimationFrame(()=>go(i,false));
+  if(state.view==='card'&&!GAME.includes(k)&&k!=='info')requestAnimationFrame(()=>go(i,false));
   pushH();
 }
 function setView(view,i){
@@ -1050,7 +1073,7 @@ deck.addEventListener('click',e=>{
 });
 grid.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;if(t.dataset.j!=null){const s=list()[+t.dataset.i];if(s)state.v[s.id]=+t.dataset.j}setView('card',+t.dataset.i)});
 viewsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.view!==state.view)setView(b.dataset.view)});
-groupsEl.addEventListener('click',e=>{const b=e.target.closest('.grp');if(!b)return;const g=GROUPS.find(x=>x.k===b.dataset.g);const k=state.last[g.k]||g.tabs[0];if(k!==state.tab)setTab(k);else if(k==='quiz')renderQuiz()});
+groupsEl.addEventListener('click',e=>{const b=e.target.closest('.grp');if(!b)return;const g=GROUPS.find(x=>x.k===b.dataset.g);const k=state.last[g.k]||g.tabs[0];if(k!==state.tab)setTab(k);else if(GAME.includes(k))render()});
 tabsEl.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b&&b.dataset.k!==state.tab)setTab(b.dataset.k)});
 opfEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.op===state.op)return;state.op=b.dataset.op;state.i=0;render();if(state.view==='card')requestAnimationFrame(()=>go(0,false))});
 tabsEl.addEventListener('keydown',e=>{
@@ -1064,7 +1087,7 @@ bigx.addEventListener('click',()=>setBig(false));
 prev.addEventListener('click',()=>go(state.i-1));
 $('rnd').addEventListener('click',()=>{if(cards.length<2)return;let j=state.i;while(j===state.i)j=Math.floor(Math.random()*cards.length);go(j,Math.abs(j-state.i)<6)});
 next.addEventListener('click',()=>go(state.i+1));
-addEventListener('keydown',e=>{if(e.key==='Escape'&&state.big){setBig(false);return}if(document.body.classList.contains('locked')||state.view!=='card'||state.tab==='quiz'||state.tab==='info'||(e.target.closest&&e.target.closest('#tabs,#groups,#opf')))return;if(e.key==='ArrowRight')go(state.i+1);if(e.key==='ArrowLeft')go(state.i-1)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&state.big){setBig(false);return}if(document.body.classList.contains('locked')||state.view!=='card'||GAME.includes(state.tab)||state.tab==='info'||(e.target.closest&&e.target.closest('#tabs,#groups,#opf')))return;if(e.key==='ArrowRight')go(state.i+1);if(e.key==='ArrowLeft')go(state.i-1)});
 const seen=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const i=cards.indexOf(e.target);if(i>=0){state.i=i;upd()}}})},{root:deck,threshold:[.6]});
 
 /* ---- quiz ---- */
@@ -1124,7 +1147,74 @@ function renderQuiz(fresh=true){
 <p class="qhint">おとなの かたへ：もんだいを よんで あげてください。えを ゆびで さして こたえます。せいかいすると つぎの もんだいに すすみます</p>
 </div>`;
 }
+/* ---- これ なあに？ ---- */
+const N={cat:'sign',cur:null,shown:false,recent:[]};
+const NKEY='kotsu-zukan-nani-v1';
+try{const o=JSON.parse(localStorage.getItem(NKEY)||'{}');if(o&&QCATS.some(c=>c.k===o.cat))N.cat=o.cat}catch(e){}
+const saveN=()=>{try{localStorage.setItem(NKEY,JSON.stringify({cat:N.cat}))}catch(e){}};
+const kidOf=id=>{const a=SIGNS.find(x=>x.id===id)||VX.find(x=>x.id===id)||CARS.find(x=>x.id===id);return a&&a.kid||''};
+function renderNani(fresh=true){
+  if(fresh||!N.cur){const pool=QCATS.find(c=>c.k===N.cat).pool();let cand=pool.filter(x=>!N.recent.includes(x.id));if(!cand.length)cand=pool;
+    N.cur=pick(cand);N.recent=[N.cur.id,...N.recent].slice(0,Math.min(10,Math.floor(pool.length/2)));N.shown=false}
+  const o=N.cur,kid=kidOf(o.id);
+  quizEl.innerHTML=`<div class="qbox nbox">
+<div class="qcats" role="group" aria-label="しゅるい">${QCATS.map(c=>`<button class="st" data-nc="${c.k}" aria-pressed="${c.k===N.cat}">${c.t}</button>`).join('')}</div>
+<p class="qq">これ なあに？</p>
+<button class="nimg${o.ph?' qph':''}" data-ns="1" aria-label="こたえを みる"><img src="${o.k?IU(o.k):'img/'+o.img}"${o.k?` data-k="${o.k}"`:''} alt=""></button>
+<div class="nans" aria-live="polite">${N.shown?`<p class="nname">${rb(o.n)}</p>${kid?`<p class="kid">${kid}</p>`:''}`:`<button class="nshow" data-ns="1">こたえを みる</button>`}</div>
+<div class="qfoot"><span></span><button class="qnext" data-nn="1">つぎ ›</button></div>
+<p class="qhint">おとなの かたへ：えを みせて「これ なあに？」と きいて あげてください。えか「こたえを みる」を おすと なまえが でます</p>
+</div>`;
+}
+/* ---- わたって いい？（歩行者用の信号） ---- */
+const W={cur:'',done:false,stars:0,timer:0};
+const WOK={ao:true,chika:false,aka:false};
+const WKID={ao:'あおは わたって いいよ',chika:'てんめつは これから わたるのは だめ。つぎの あおを まとうね',aka:'あかは わたっちゃ だめ。とまって まとうね'};
+const WLAW={ao:'<q>歩行者等は、進行することができること。</q>（道路交通法施行令 第2条第1項の表「人の形の記号を有する青色の灯火」の項 一）',
+ chika:'<q>歩行者等は、道路の横断を始めてはならず、また、道路を横断している歩行者等は、速やかに、その横断を終わるか、又は横断をやめて引き返さなければならないこと。</q>（同「人の形の記号を有する青色の灯火の点滅」の項 一）',
+ aka:'<q>歩行者等は、道路を横断してはならないこと。</q>（同「人の形の記号を有する赤色の灯火」の項 一）'};
+function renderWataru(fresh=true){
+  clearTimeout(W.timer);
+  if(fresh||!W.cur){const c=['ao','chika','aka'].filter(x=>x!==W.cur);W.cur=pick(c);W.done=false}
+  const st=W.cur;
+  quizEl.innerHTML=`<div class="qbox wbox">
+<p class="qq">わたって いい？</p>
+<div class="wrow"><span class="ph ped wph" data-s="${st}"><img class="r" src="img/sig_red.jpg" width="500" height="880" alt=""><img class="g" src="img/sig_green.jpg" width="500" height="880" alt=""><img class="o" src="img/sig_off.jpg" width="500" height="880" alt=""><span class="badge">てんめつ</span></span>
+<div class="wans"><button class="wyes" data-w="1"><b>○</b>はい</button><button class="wno" data-w="0"><b>×</b>いいえ</button></div></div>
+<p class="qmsg" id="wmsg" aria-live="polite"></p>
+<div class="qfoot"><span class="qstars" aria-label="せいかい ${W.stars}">${W.stars?'⭐'.repeat(Math.min(W.stars,10))+(W.stars>10?` ×${W.stars}`:''):''}</span><button class="qnext" data-wn="1">つぎ ›</button></div>
+<details class="wlaw"><summary>おとなの かたへ（こんきょ）</summary><dl>
+<dt>この しんごう</dt><dd>${WLAW[st]}</dd>
+<dt>写真</dt><dd>写真：<a href="${P_PED}">BATACHAN</a>／${SBY4}／Wikimedia Commons（切り抜き・合成）。てんめつは、点いた写真と消えた写真を交互に出して表している</dd>
+<dt>だいじな こと</dt><dd>この れんしゅうは、歩行者用の信号の意味（施行令 第2条第1項の表）だけを扱っています。実際に渡るときは、青でも車に気をつけることを、大人がいっしょに教えてあげてください</dd>
+</dl></details>
+<p class="qhint">おとなの かたへ：「わたって いい？」と きいて あげてください。こたえると わけが でます</p>
+</div>`;
+}
 quizEl.addEventListener('click',e=>{
+  if(state.tab==='nani'){
+    const c=e.target.closest('[data-nc]');if(c){N.cat=c.dataset.nc;N.recent=[];saveN();renderNani();return}
+    if(e.target.closest('[data-nn]')){renderNani();return}
+    if(e.target.closest('[data-ns]')&&!N.shown){N.shown=true;renderNani(false)}
+    return;
+  }
+  if(state.tab==='wataru'){
+    if(e.target.closest('[data-wn]')){renderWataru();return}
+    const b=e.target.closest('[data-w]');if(!b||W.done||b.disabled)return;
+    const yes=b.dataset.w==='1',ok=yes===WOK[W.cur],msg=$('wmsg');
+    if(ok){
+      W.done=true;W.stars++;b.classList.add('ok');msg.className='qmsg good';msg.innerHTML=`せいかい！<br>${WKID[W.cur]}`;
+      quizEl.querySelectorAll('[data-w]').forEach(x=>{if(x!==b)x.disabled=true});
+      const box=quizEl.querySelector('.qbox'),bu=document.createElement('div');bu.className='burst';
+      bu.innerHTML='<span class="ring"></span>'+Array.from({length:10},(_,i)=>{const a=i/10*Math.PI*2;return `<b style="--x:${Math.round(Math.cos(a)*170)}px;--y:${Math.round(Math.sin(a)*150)}px">★</b>`}).join('');
+      box.appendChild(bu);
+      const sEl=quizEl.querySelector('.qstars');sEl.textContent='⭐'.repeat(Math.min(W.stars,10))+(W.stars>10?` ×${W.stars}`:'');
+      W.timer=setTimeout(()=>{if(state.tab==='wataru')renderWataru()},3200);
+    }else{
+      b.classList.add('ng');b.disabled=true;msg.className='qmsg bad';msg.innerHTML=`ちがうよ。<br>${WKID[W.cur]}`;
+    }
+    return;
+  }
   const c=e.target.closest('[data-qc]');if(c){Q.cat=c.dataset.qc;Q.recent=[];saveQ();renderQuiz();return}
   const nn=e.target.closest('[data-qnn]');if(nn){Q.n=+nn.dataset.qnn;saveQ();renderQuiz();return}
   if(e.target.closest('[data-qn]')){renderQuiz();return}
