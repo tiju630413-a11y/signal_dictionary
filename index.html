@@ -873,7 +873,7 @@ setInterval(tick,1000);document.addEventListener('visibilitychange',tick);addEve
 tick();
 adultEl.querySelector('.atoc').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const t=document.getElementById(b.dataset.a);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 const prev=$('prev'),next=$('next'),nav=$('nav'),viewsEl=$('views'),bigb=$('bigb'),bigx=$('bigx');
-const state={tab:'kisei',i:0,view:'card',v:{},arw:0,sig:{veh:SIG.veh.def,ped:SIG.ped.def},op:'',last:{},big:false};
+const state={tab:'kisei',i:0,view:'list',v:{},arw:0,sig:{veh:SIG.veh.def,ped:SIG.ped.def},op:'',last:{},big:false};
 let cards=[];
 
 /* ---- favorites (kept in this browser only) ---- */
@@ -1147,11 +1147,11 @@ function start(d){
   d=d||{};
   if(d.v&&typeof d.v==='object')state.v=d.v;
   if(Number.isInteger(d.arw)&&d.arw>=0&&d.arw<ARW.length)state.arw=d.arw;
-  if(d.view==='list')state.view='list';
+  if(d.view==='card'||d.view==='list')state.view=d.view;
   if(d.sig&&typeof d.sig==='object'){if(SIG.veh.kid[d.sig.veh])state.sig.veh=d.sig.veh;if(SIG.ped.kid[d.sig.ped])state.sig.ped=d.sig.ped}
   if(typeof d.op==='string')state.op=d.op;
   const h=d.tab?null:parseHash();
-  if(h&&h.v==='list')state.view='list';
+  if(h)state.view=h.v;
   setTab(h?h.t:(d.tab||'kisei'),Number.isInteger(d.i)?d.i:0);
   try{history.replaceState(hstate(),'')}catch(e){}
   HS.on=true;
